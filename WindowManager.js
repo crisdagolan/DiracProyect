@@ -1,4 +1,4 @@
-class WindowManager 
+class WindowManager
 {
 	#windows;
 	#count;
@@ -6,13 +6,13 @@ class WindowManager
 	#winData;
 	#winShapeChangeCallback;
 	#winChangeCallback;
-	
+
 	constructor ()
 	{
 		let that = this;
 
 		// event listener for when localStorage is changed from another window
-		addEventListener("storage", (event) => 
+		addEventListener("storage", (event) =>
 		{
 			if (event.key == "windows")
 			{
@@ -29,7 +29,7 @@ class WindowManager
 		});
 
 		// event listener for when current window is about to ble closed
-		window.addEventListener('beforeunload', function (e) 
+		window.addEventListener('beforeunload', function (e)
 		{
 			let index = that.getWindowIndexFromId(that.#id);
 
@@ -75,9 +75,16 @@ class WindowManager
 		this.updateWindowsLocalStorage();
 	}
 
+	// Position of the PAGE VIEWPORT in screen coordinates.
+	// window.screenX/Y is the top-left of the whole browser window (tabs, address bar, borders...),
+	// so we add the frame thickness to get the real top-left of the drawing area.
+	// That way a sphere centred in a window is really centred on screen, and two windows agree on the world.
 	getWinShape ()
 	{
-		let shape = {x: window.screenLeft, y: window.screenTop, w: window.innerWidth, h: window.innerHeight};
+		let border = Math.max(0, (window.outerWidth - window.innerWidth) / 2);
+		let chromeTop = Math.max(0, window.outerHeight - window.innerHeight - border);
+
+		let shape = {x: window.screenX + border, y: window.screenY + chromeTop, w: window.innerWidth, h: window.innerHeight};
 		return shape;
 	}
 
@@ -110,11 +117,11 @@ class WindowManager
 			winShape.w != this.#winData.shape.w ||
 			winShape.h != this.#winData.shape.h)
 		{
-			
+
 			this.#winData.shape = winShape;
 
 			let index = this.getWindowIndexFromId(this.#id);
-			this.#windows[index].shape = winShape;
+			if (index >= 0) this.#windows[index].shape = winShape;
 
 			//console.log(windows);
 			if (this.#winShapeChangeCallback) this.#winShapeChangeCallback();

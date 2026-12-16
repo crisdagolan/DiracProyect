@@ -1,20 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-	<title>3d example using three.js and multiple windows</title>
+	<meta charset="utf-8">
+	<title>Par de Dirac · electrón + positrón en dos ventanas</title>
 	<script type="text/javascript" src="three.r124.min.js"></script>
 	<style type="text/css">
-		
+
 		*
 		{
 			margin: 0;
 			padding: 0;
 		}
 
+		html, body
+		{
+			background: #000;
+			overflow: hidden;
+		}
+
+		canvas
+		{
+			display: block;
+		}
+
+		#hud
+		{
+			position: fixed;
+			left: 14px;
+			bottom: 12px;
+			z-index: 2;
+			font: 12px/1.5 ui-monospace, Consolas, monospace;
+			color: #6f7f9f;
+			white-space: pre;
+			pointer-events: none;
+			user-select: none;
+		}
+
 	</style>
 </head>
 <body>
-	
+
+	<div id="hud"></div>
 	<script type="module" src="main.js"></script>
 </body>
 </html>
